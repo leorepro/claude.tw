@@ -403,50 +403,6 @@
                 <h2 class="section-title" id="upcoming-title"><span class="zh">近期活動</span><span class="en">Upcoming</span></h2>
             </div>
 
-            <article class="ev-c">
-                <header class="ev-c-head">
-                    <div class="ev-c-date"><span>NOV</span><span class="d">26</span><span><span class="zh">週四</span><span class="en">THU</span></span></div>
-                    <div class="ev-c-info">
-                        <h3 class="ev-title">Taipei | Claude Code Workshop</h3>
-                        <div class="ev-c-meta">
-                            <span>18:30 – 21:00</span>
-                            <span><span class="zh">臺北・南港</span><span class="en">Nangang, Taipei</span></span>
-                            <span class="flag"><span class="zh">需主辦審核</span><span class="en">Approval required</span></span>
-                        </div>
-                    </div>
-                    <a class="btn btn-primary ev-cta" href="https://luma.com/claude-9gpx" target="_blank" rel="noopener noreferrer"><span class="zh">報名參加 ↗</span><span class="en">Register ↗</span></a>
-                </header>
-                <div class="ev-c-body">
-                    <section>
-                        <p class="ev-desc"><span class="zh">Mods 是 Claude Code 新的擴充機制：用 TypeScript 掛進 Claude Code 的事件，改寫 prompt、攔截工具呼叫或客製 UI。30 分鐘直接動手，帶你跑起第一個 Mod。</span><span class="en">Mods are Claude Code's new extension mechanism: TypeScript hooks into Claude Code events to rewrite prompts, intercept tool calls, or customize the UI. A hands-on 30 minutes gets your first Mod running.</span></p>
-                        <ol class="ev-tl">
-                            <li><span class="t">18:30</span><span class="dot" aria-hidden="true"></span><span class="what"><span class="name"><span class="zh">報到</span><span class="en">Check-in</span></span></span></li>
-                            <li><span class="t">19:00</span><span class="dot" aria-hidden="true"></span><span class="what"><span class="name"><span class="zh">開場、場地介紹</span><span class="en">Opening &amp; venue intro</span></span></span></li>
-                            <li class="hl"><span class="t">19:10</span><span class="dot" aria-hidden="true"></span><span class="what"><span class="name">Workshop — Claude Code Mods</span><span class="sub"><span class="zh">認識 Mods，動手跑起第一個 Mod（30 分鐘）</span><span class="en">Meet Mods and get your first one running (30 min)</span></span></span></li>
-                            <li><span class="t">19:40</span><span class="dot" aria-hidden="true"></span><span class="what"><span class="name"><span class="zh">休息、換場</span><span class="en">Break</span></span></span></li>
-                            <li><span class="t">19:50</span><span class="dot" aria-hidden="true"></span><span class="what"><span class="name"><span class="zh">會眾分享 ＆ 自由交流</span><span class="en">Attendee talks &amp; networking</span></span><span class="sub"><span class="zh">分享需事前報名，最後一小時依想聊的主題分組</span><span class="en">Talks are signed up in advance; the last hour is grouped by topic</span></span></span></li>
-                        </ol>
-                    </section>
-                    <aside class="ev-c-side">
-                        <div class="ev-c-tile">
-                            <h4 class="ev-label"><span class="zh">要帶什麼</span><span class="en">WHAT TO BRING</span></h4>
-                            <p><span class="zh">充飽電的筆電（插座有限），Claude Code 先更新到 2.1.287 以上。</span><span class="en">A charged laptop (outlets are limited), with Claude Code updated to 2.1.287 or later.</span></p>
-                        </div>
-                        <div class="ev-c-tile">
-                            <h4 class="ev-label"><span class="zh">現場提供</span><span class="en">ON SITE</span></h4>
-                            <p><span class="zh">官方 Claude 貼紙、簡單餐點。</span><span class="en">Official Claude stickers and light snacks.</span></p>
-                        </div>
-                        <div class="ev-c-tile">
-                            <h4 class="ev-label"><span class="zh">報名須知</span><span class="en">GOOD TO KNOW</span></h4>
-                            <p><span class="zh">需主辦審核，地址通過後公布。不能來請提早取消，無故缺席會影響之後的審核。</span><span class="en">Registration needs host approval; the address is shared once approved. Can't make it? Cancel early — no-shows affect future approvals.</span></p>
-                        </div>
-                    </aside>
-                </div>
-            </article>
-
-            <!--
-            When there are no upcoming events, use this empty state instead:
-
             <div class="no-upcoming">
                 <img src="scr/assets/clawd/clawd-coffee.png" alt="" aria-hidden="true">
                 <div>
@@ -454,6 +410,11 @@
                     <p><span class="zh">讓好點子再醞釀一下。新活動消息，將在這裡與你見面。</span><span class="en">A little time for fresh ideas to brew. Watch this space for our next gathering.</span></p>
                 </div>
             </div>
+
+            <!--
+            When a new event is announced, replace this empty state with an
+            <article class="ev-c"> card. Template and rules:
+            .claude/skills/add-event/SKILL.md
             -->
         </section>
 
@@ -476,6 +437,14 @@
         <section class="section" id="past-events" aria-labelledby="past-title">
             <h2 class="section-title" id="past-title"><span class="zh">歷史活動</span><span class="en">Past Events</span></h2>
             <div class="past-list">
+                <a class="past-item" href="https://luma.com/claude-9gpx" target="_blank" rel="noopener noreferrer">
+                    <time class="past-date" datetime="2026-11-26">2026.11.26</time>
+                    <span class="past-body">
+                        <span class="past-title">Taipei | Claude Code Workshop</span>
+                        <span class="past-desc"><span class="zh">臺北・南港・認識 Claude Code 新的擴充機制 Mods，30 分鐘動手跑起第一個 Mod，接著會眾分享與分組交流。</span><span class="en">Nangang, Taipei · Meeting Mods, Claude Code's new extension mechanism — 30 hands-on minutes to get a first Mod running, then attendee talks and topic-based networking.</span></span>
+                    </span>
+                    <span class="past-cta"><span class="zh">活動頁</span><span class="en">Event page</span> ↗</span>
+                </a>
                 <a class="past-item" href="https://luma.com/claude-taipei-10" target="_blank" rel="noopener noreferrer">
                     <time class="past-date" datetime="2026-09-26">2026.09.26</time>
                     <span class="past-body">
