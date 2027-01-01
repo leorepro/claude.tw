@@ -874,7 +874,7 @@
         (function () {
             const modal = document.getElementById('memberModal');
             if (!modal) return;
-            const modalAvatar = modal.querySelector('.member-modal-avatar');
+            let modalAvatar = modal.querySelector('.member-modal-avatar');
             const modalName = modal.querySelector('.member-modal-name');
             const modalTitle = modal.querySelector('.member-modal-title');
             const modalLinks = modal.querySelector('.member-modal-links');
@@ -885,8 +885,14 @@
                 const avatar = card.querySelector('.cohost-avatar');
                 const name = card.querySelector('.name');
                 const photo = card.dataset.photo;
-                modalAvatar.src = photo || (avatar ? avatar.getAttribute('src') : '');
-                modalAvatar.classList.toggle('is-photo', !!photo);
+                // a reused <img> keeps painting the previous person until the new file is ready
+                const fresh = modalAvatar.cloneNode();
+                fresh.removeAttribute('src');
+                fresh.decoding = 'sync';
+                fresh.classList.toggle('is-photo', !!photo);
+                fresh.src = photo || (avatar ? avatar.getAttribute('src') : '');
+                modalAvatar.replaceWith(fresh);
+                modalAvatar = fresh;
                 modalName.textContent = card.dataset.fullname || (name ? name.textContent : '');
                 const title = card.dataset.title || '';
                 modalTitle.textContent = title;
@@ -908,6 +914,21 @@
                 modal.hidden = true;
                 document.body.style.overflow = '';
                 if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+            }
+
+            // photos appear only in the modal, so fetch them as the team section approaches
+            const photos = [];
+            const team = document.getElementById('team');
+            if (team && 'IntersectionObserver' in window) {
+                new IntersectionObserver((entries, io) => {
+                    if (!entries.some(e => e.isIntersecting)) return;
+                    io.disconnect();
+                    document.querySelectorAll('.co-organizer-card[data-photo]').forEach(card => {
+                        const img = new Image();
+                        img.src = card.dataset.photo;
+                        photos.push(img);
+                    });
+                }, { rootMargin: '600px' }).observe(team);
             }
 
             document.querySelectorAll('.co-organizer-card').forEach(card => {
