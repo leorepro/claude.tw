@@ -124,7 +124,7 @@ When an event's date has passed:
 
 ## 4. Other places to check
 
-- `<head>` meta (`description`, `og:description`, `twitter:description`) currently say 敬請期待下一個活動. Leave them unless the user asks to promote a specific event.
+- `<head>` meta (`description`, `og:description`, `twitter:description`) hold an evergreen community description. Leave them unless the user asks to promote a specific event.
 - The hero buttons link to `#upcoming`; no change needed.
 
 ## 5. Verify
